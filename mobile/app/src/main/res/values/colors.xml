@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- static/css/style.css 의 :root 팔레트와 일치 (포차 네온 다크) -->
+    <color name="bg_primary">#0b0710</color>
+    <color name="bg_web">#0b0710</color>
+    <color name="accent">#ffb347</color>
+    <color name="accent_green">#3ee6c8</color>
+    <color name="text_primary">#f4eefc</color>
+    <color name="text_secondary">#a898c4</color>
+    <color name="white">#ffffff</color>
+    <color name="ic_launcher_background">#171022</color>
+</resources>

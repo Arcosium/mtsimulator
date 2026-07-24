@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "uk.aive.mtsim.app-debug-37:/layout_activity_main.xml.flat",
+        "source": "uk.aive.mtsim.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "uk.aive.mtsim.app-debug-37:/drawable_progress_bar.xml.flat",
+        "source": "uk.aive.mtsim.app-main-39:/drawable/progress_bar.xml"
+    },
+    {
+        "merged": "uk.aive.mtsim.app-debug-37:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "uk.aive.mtsim.app-main-39:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "uk.aive.mtsim.app-debug-37:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "uk.aive.mtsim.app-main-39:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "uk.aive.mtsim.app-debug-37:/drawable_ic_offline.xml.flat",
+        "source": "uk.aive.mtsim.app-main-39:/drawable/ic_offline.xml"
+    },
+    {
+        "merged": "uk.aive.mtsim.app-debug-37:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "uk.aive.mtsim.app-main-39:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]
