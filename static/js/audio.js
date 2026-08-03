@@ -1,14 +1,38 @@
 // WebAudio 효과음 + 한국어 TTS 챈트.
+// 소리는 사용자가 직접 끌 수 있어야 하고(설정 유지), 앱이 백그라운드로 가면 즉시 멈춰야 한다.
 let ctx = null;
+const MUTE_KEY = "mtsim.muted";
+let muted = localStorage.getItem(MUTE_KEY) === "1";
+
+export const isMuted = () => muted;
+
+export function setMuted(v) {
+  muted = !!v;
+  localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
+  if (muted) silence(); else ctx?.resume();
+  return muted;
+}
+
+function silence() {
+  try { speechSynthesis.cancel(); } catch { /* 미지원 */ }
+  ctx?.suspend();
+}
+
+// 백그라운드 전환 = 즉시 무음, 복귀 = 원래대로 (음소거 상태면 그대로 둔다)
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) silence();
+  else if (!muted) ctx?.resume();
+});
 
 export function ensureAudio() {
+  if (muted || document.hidden) return ctx;
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
   if (ctx.state === "suspended") ctx.resume();
   return ctx;
 }
 
 function osc(freq, dur, { type = "square", gain = 0.12, when = 0 } = {}) {
-  if (!ctx) return;
+  if (!ctx || muted) return;
   const t0 = ctx.currentTime + when;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = type; o.frequency.value = freq;
@@ -42,7 +66,7 @@ if ("speechSynthesis" in window) {
 
 export function say(text, { rate = 1.15, pitch = 1.05 } = {}) {
   try {
-    if (!("speechSynthesis" in window)) return;
+    if (muted || document.hidden || !("speechSynthesis" in window)) return;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ko-KR"; u.rate = rate; u.pitch = pitch;
     if (voiceKo) u.voice = voiceKo;

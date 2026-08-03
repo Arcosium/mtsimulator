@@ -1,7 +1,7 @@
 // HUD·액션패널·배너·토스트·벌칙 연출·취기 입력 방해.
 import { charOf } from "./characters.js?v=15";
 import { ITEMS } from "./items.js?v=15";
-import { sfx, say } from "./audio.js?v=15";
+import { sfx, say } from "./audio.js?v=19";
 
 const $ = id => document.getElementById(id);
 
@@ -16,7 +16,8 @@ let lastPlayers = [];
 let hudPlayersFolded = false;   // 우측 상대 상태바 접힘 여부
 
 // 모달 닫기는 로비에서도 필요하므로 로드 시점에 바인딩
-$("help-close").onclick = () => $("modal-help").classList.add("hidden");
+const closeHelp = () => $("modal-help").classList.add("hidden");
+$("help-close").onclick = closeHelp;
 
 // 매점 독 접기/펼치기: ^ 로 닫고 v 로 연다
 $("sd-toggle").onclick = () => {
@@ -306,7 +307,9 @@ export const ui = {
   rulesAll(registry) {
     $("help-title").textContent = "📖 게임 규칙 (10종)";
     const body = $("help-body");
-    body.innerHTML = "";
+    // 언제든 다시 볼 수 있게 고지를 규칙 맨 위에 고정한다 (만 19세 이용가 · 음주 조장 아님)
+    body.innerHTML = `<p class="rank-sub">🔞 만 19세 이상 이용가 — 이 게임은 실제 음주를 권하거나
+      미화하지 않습니다. 무리한 음주는 건강을 해칩니다.</p>`;
     for (const g of Object.values(registry)) {
       const h = document.createElement("h4");
       h.className = "rule-h";
@@ -319,20 +322,76 @@ export const ui = {
     $("modal-help").classList.remove("hidden");
   },
 
-  // ── 실시간 랭킹 모달 ───────────────────────────────────────────
-  rank(list, subtitle = "") {
-    const esc = s => String(s).replace(/[&<>"']/g,
-      c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // ── 실시간 랭킹 모달 (mine = 내 닉네임이면 그 줄을 강조) ───────
+  //    tabs = {board, boards:[{key,label}], onTab} 이면 기간/모드 탭을 그린다
+  rank(list, subtitle = "", mine = "", tabs = null) {
     $("help-title").textContent = "🏆 실시간 랭킹";
     const medal = i => ["🥇", "🥈", "🥉"][i] || `${i + 1}위`;
     $("help-body").innerHTML =
+      (tabs ? `<div class="rank-tabs">` + tabs.boards.map(b =>
+        `<button data-b="${b.key}"${b.key === tabs.board ? ' class="on"' : ""}>${esc(b.label)}</button>`
+      ).join("") + `</div>` : "") +
       (subtitle ? `<p class="rank-sub">${esc(subtitle)}</p>` : "") +
       (list.length
         ? `<ol class="rank-list">` + list.map((r, i) =>
-            `<li><b>${medal(i)}</b> ${charOf(r.char).emoji} ${esc(r.name)}
+            `<li${r.name === mine ? ' class="me"' : ""}><b>${medal(i)}</b> ${charOf(r.char).emoji} ${esc(r.name)}
              <span>${r.score}점 · ${r.plays || 1}판</span></li>`).join("") + `</ol>`
         : `<p>아직 기록이 없다. 첫 술자리의 전설이 되어라!</p>`);
+    if (tabs) {
+      $("help-body").querySelectorAll(".rank-tabs button").forEach(b =>
+        b.onclick = () => tabs.onTab(b.dataset.b));
+    }
     $("modal-help").classList.remove("hidden");
+  },
+
+  // ── 랭킹 등록 모달: 닉네임을 받아 submit(nick) 을 호출한다 ─────
+  //    submit 은 {ok, msg} 를 반환(실패 시 모달에 사유 표시, 성공 시 호출측이 화면 전환)
+  rankForm({ score, name = "", submit, cancel }) {
+    $("help-title").textContent = "🏆 랭킹 등록";
+    $("help-body").innerHTML = `
+      <p class="rank-sub">이번 술자리 점수 <b>${score}점</b> — 닉네임을 남기면 실시간 랭킹에 오른다.</p>
+      <div class="rank-form">
+        <input id="rank-nick" maxlength="12" placeholder="랭킹에 올릴 닉네임" autocomplete="off" value="${esc(name)}">
+        <button id="rank-go" class="big amber">등록</button>
+      </div>
+      <p id="rank-msg" class="err"></p>`;
+    const go = async () => {
+      const nick = $("rank-nick").value.trim();
+      if (!nick) { $("rank-msg").textContent = "닉네임을 입력해주세요"; return; }
+      $("rank-go").disabled = true;
+      $("help-close").onclick = closeHelp;   // 등록을 누른 뒤엔 '취소'가 아니다
+      const res = await submit(nick);
+      if (!res || !res.ok) {
+        $("rank-msg").textContent = (res && res.msg) || "등록 실패 — 잠시 후 다시 시도해라";
+        $("rank-go").disabled = false;
+      }
+    };
+    $("rank-go").onclick = go;
+    $("rank-nick").onkeydown = e => { if (e.key === "Enter") go(); };
+    $("help-close").onclick = () => { $("help-close").onclick = closeHelp; closeHelp(); cancel && cancel(); };
+    $("modal-help").classList.remove("hidden");
+    $("rank-nick").focus();
+  },
+
+  // ── 안내 모달 (19세 이용가 고지 등) ─────────────────────────────
+  notice({ title, html, okText = "확인", onOk }) {
+    $("help-title").textContent = title;
+    $("help-body").innerHTML = html;
+    const close = $("help-close");
+    const prev = close.textContent;
+    close.textContent = okText;
+    close.onclick = () => {
+      closeHelp();
+      close.textContent = prev;
+      close.onclick = closeHelp;
+      onOk && onOk();
+    };
+    $("modal-help").classList.remove("hidden");
+  },
+
+  // 다음 모달 닫기 1회에 후처리를 건다 (예: 랭킹 확인 후 로비로 나가기)
+  onClose(fn) {
+    $("help-close").onclick = () => { closeHelp(); $("help-close").onclick = closeHelp; fn(); };
   },
 
   // ── 벌칙 연출 ──────────────────────────────────────────────────

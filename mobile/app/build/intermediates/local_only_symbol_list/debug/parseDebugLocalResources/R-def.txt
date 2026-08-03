@@ -14,7 +14,6 @@ drawable progress_bar
 id btnRetry
 id errorContainer
 id progressBar
-id swipeRefresh
 id webView
 layout activity_main
 mipmap ic_launcher

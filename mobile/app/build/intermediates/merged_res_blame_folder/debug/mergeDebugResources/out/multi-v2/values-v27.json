@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "uk.aive.mtsim.app-mergeDebugResources-35:/values-v27/values-v27.xml",
+            "outputFile": "uk.aive.mtsim.app-mergeDebugResources-34:/values-v27/values-v27.xml",
             "map": [
                 {
                     "source": "/home/arcosium/.gradle/caches/8.10.2/transforms/0757012ba35ed7e47e604a8ded79a438/transformed/core-splashscreen-1.0.1/res/values-v27/values-v27.xml",

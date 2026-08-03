@@ -7,18 +7,12 @@
     android:fitsSystemWindows="false"
     tools:context=".MainActivity">
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/swipeRefresh"
+    <!-- 당겨서 새로고침(SwipeRefreshLayout) 없음: 게임 중 새로고침되면 술자리에서 튕겨나간다 -->
+    <WebView
+        android:id="@+id/webView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <WebView
-            android:id="@+id/webView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/bg_primary" />
-
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        android:layout_height="match_parent"
+        android:background="@color/bg_primary" />
 
     <!-- 상단 슬림 로딩바 -->
     <ProgressBar

@@ -9,11 +9,11 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:5:5-67
-11-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:5:22-64
+11-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:5:5-67
+11-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:5:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:6:5-79
-12-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:6:22-76
+12-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:6:5-79
+12-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:6:22-76
 13
 14    <permission
 14-->[androidx.core:core:1.13.1] /home/arcosium/.gradle/caches/8.10.2/transforms/b215b40f44deee4c41cd68f9d7f539fa/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
@@ -27,71 +27,71 @@
 18-->[androidx.core:core:1.13.1] /home/arcosium/.gradle/caches/8.10.2/transforms/b215b40f44deee4c41cd68f9d7f539fa/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 19
 20    <application
-20-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:8:5-39:19
+20-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:8:5-39:19
 21        android:allowBackup="true"
-21-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:9:9-35
+21-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:9:9-35
 22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 22-->[androidx.core:core:1.13.1] /home/arcosium/.gradle/caches/8.10.2/transforms/b215b40f44deee4c41cd68f9d7f539fa/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 23        android:debuggable="true"
 24        android:extractNativeLibs="false"
 25        android:icon="@mipmap/ic_launcher"
-25-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:10:9-43
+25-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:10:9-43
 26        android:label="@string/app_name"
-26-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:11:9-41
+26-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:11:9-41
 27        android:roundIcon="@mipmap/ic_launcher_round"
-27-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:12:9-54
+27-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:12:9-54
 28        android:supportsRtl="true"
-28-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:13:9-35
+28-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:13:9-35
 29        android:theme="@style/Theme.MTSim"
-29-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:14:9-43
+29-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:14:9-43
 30        android:usesCleartextTraffic="false" >
-30-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:15:9-45
+30-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:15:9-45
 31        <activity
-31-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:18:9-38:20
+31-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:18:9-38:20
 32            android:name="uk.aive.mtsim.MainActivity"
-32-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:19:13-41
+32-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:19:13-41
 33            android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
-33-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:22:13-83
+33-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:22:13-83
 34            android:exported="true"
-34-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:20:13-36
+34-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:20:13-36
 35            android:launchMode="singleTask"
-35-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:23:13-44
+35-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:23:13-44
 36            android:screenOrientation="sensorLandscape"
-36-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:21:13-56
+36-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:21:13-56
 37            android:theme="@style/Theme.MTSim.Splash" >
-37-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:24:13-54
+37-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:24:13-54
 38            <intent-filter>
-38-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:26:13-29:29
+38-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:26:13-29:29
 39                <action android:name="android.intent.action.MAIN" />
-39-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:27:17-69
-39-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:27:25-66
+39-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:27:17-69
+39-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:27:25-66
 40
 41                <category android:name="android.intent.category.LAUNCHER" />
-41-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:28:17-77
-41-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:28:27-74
+41-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:28:17-77
+41-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:28:27-74
 42            </intent-filter>
 43
 44            <!-- mtsimulator.ai-ve.uk 링크를 앱으로 연다 -->
 45            <intent-filter android:autoVerify="true" >
-45-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:32:13-37:29
-45-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:32:28-53
+45-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:32:13-37:29
+45-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:32:28-53
 46                <action android:name="android.intent.action.VIEW" />
-46-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:33:17-69
-46-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:33:25-66
+46-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:33:17-69
+46-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:33:25-66
 47
 48                <category android:name="android.intent.category.DEFAULT" />
-48-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:34:17-76
-48-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:34:27-73
+48-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:34:17-76
+48-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:34:27-73
 49                <category android:name="android.intent.category.BROWSABLE" />
-49-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:35:17-78
-49-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:35:27-75
+49-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:35:17-78
+49-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:35:27-75
 50
 51                <data
-51-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:36:17-84
+51-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:36:17-84
 52                    android:host="mtsimulator.ai-ve.uk"
-52-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:36:46-81
+52-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:36:46-81
 53                    android:scheme="https" />
-53-->/home/arcosium/projects/술게임시뮬레이터/mobile/app/src/main/AndroidManifest.xml:36:23-45
+53-->/home/arcosium/projects/mtsimulator/mobile/app/src/main/AndroidManifest.xml:36:23-45
 54            </intent-filter>
 55        </activity>
 56

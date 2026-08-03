@@ -32,7 +32,8 @@ import uk.aive.mtsim.databinding.ActivityMainBinding
  *
  * 의도적으로 **얇게** 짰다 — 화면·기능은 전부 웹(webapp/static/)에서 오므로, 웹을 고치면
  * 앱을 다시 빌드하지 않아도 그대로 반영된다. 앱이 더하는 건 껍데기뿐이다:
- * 당겨서 새로고침 · 상단 진행바 · 오프라인 화면 · 뒤로가기 2번 종료 · 외부링크 분리.
+ * 상단 진행바 · 오프라인 화면 · 뒤로가기 2번 종료 · 외부링크 분리.
+ * 당겨서 새로고침은 **의도적으로 없다** — 게임 중 새로고침 = 술자리 강제 이탈.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -49,7 +50,6 @@ class MainActivity : AppCompatActivity() {
         private const val BACK_EXIT_WINDOW_MS = 2000L
         private const val NAVY = "#0b0710"      // 포차 다크 (시스템 바 배경)
         private const val PAGE_BG = "#0b0710"   // 웹 본문 배경 (다크)
-        private const val BLUE = "#ffb347"      // 네온 앰버 (당겨서 새로고침 스피너)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,7 +64,6 @@ class MainActivity : AppCompatActivity() {
         applySystemBarInsets()
 
         setupWebView()
-        setupPullToRefresh()
         setupBackNavigation()
         binding.btnRetry.setOnClickListener {
             if (isNetworkAvailable()) { hideErrorState(); loadUrl(WEB_URL) }
@@ -128,21 +127,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * 당겨서 새로고침. **웹뷰가 최상단일 때만** 켠다 — 아니면 축제 목록을 위로 스크롤하려는
-     * 제스처가 매번 새로고침으로 먹힌다.
-     */
-    private fun setupPullToRefresh() {
-        binding.swipeRefresh.apply {
-            setColorSchemeColors(Color.parseColor(BLUE))
-            setProgressBackgroundColorSchemeColor(Color.parseColor("#ffffff"))
-            setOnRefreshListener { binding.webView.reload() }
-        }
-        binding.webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
-            binding.swipeRefresh.isEnabled = scrollY == 0
-        }
-    }
-
     private fun setupBackNavigation() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -170,7 +154,6 @@ class MainActivity : AppCompatActivity() {
         binding.webView.visibility = View.GONE
         binding.errorContainer.visibility = View.VISIBLE
         binding.progressBar.visibility = View.GONE
-        binding.swipeRefresh.isRefreshing = false
     }
 
     private fun hideErrorState() {
@@ -206,7 +189,6 @@ class MainActivity : AppCompatActivity() {
             super.onPageFinished(view, url)
             isPageLoaded = true
             binding.progressBar.visibility = View.GONE
-            binding.swipeRefresh.isRefreshing = false
             CookieManager.getInstance().flush()
         }
 

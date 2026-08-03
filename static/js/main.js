@@ -2,11 +2,11 @@
 import { bus } from "./bus.js?v=15";
 import { Engine } from "./engine.js?v=15";
 import { Scene3D } from "./scene3d.js?v=15";
-import { ui } from "./ui.js?v=15";
+import { ui } from "./ui.js?v=19";
 import { Net } from "./net.js?v=15";
 import { CHARACTERS, charOf, BOT_NAMES } from "./characters.js?v=15";
 import { ITEMS } from "./items.js?v=15";
-import { ensureAudio, sfx, say } from "./audio.js?v=15";
+import { ensureAudio, sfx, say, isMuted, setMuted } from "./audio.js?v=19";
 import { GAMES } from "./games/index.js?v=15";
 
 const $ = id => document.getElementById(id);
@@ -47,6 +47,49 @@ async function goLandscape() {
 // 세로 회전 안내를 탭하면 전환을 시도한다
 $("rotate-hint").addEventListener("click", goLandscape);
 
+const NICK_KEY = "mtsim.nick";
+const CID_KEY = "mtsim.cid";      // 기기 식별자 — 방문자 지표 + 기기별 플레이 기록 복구용
+function clientId() {
+  let v = localStorage.getItem(CID_KEY);
+  if (!v) { v = crypto.randomUUID(); localStorage.setItem(CID_KEY, v); }
+  return v;
+}
+
+// ── 소리 켜기/끄기 (설정은 기기에 저장, 백그라운드 전환은 audio.js 가 처리) ──
+const SOUND_BTNS = ["btn-sound", "btn-sound-lobby"];
+function paintSound() {
+  const icon = isMuted() ? "🔇" : "🔊";
+  SOUND_BTNS.forEach(id => { $(id).textContent = icon; });
+}
+SOUND_BTNS.forEach(id => $(id).onclick = () => {
+  setMuted(!isMuted());
+  paintSound();
+  if (!isMuted()) { ensureAudio(); sfx.tapOk(); }
+});
+paintSound();
+
+// ── 첫 진입 고지 (19세 이용가 · 실제 음주 조장 아님 · 수집 정보) ──
+const NOTICE_KEY = "mtsim.notice.v1";
+const GAME_RATING = "";     // 게임물관리위원회 등급분류번호 — 발급되면 여기에 넣으면 표시된다
+function showEntryNotice(force = false) {
+  if (!force && localStorage.getItem(NOTICE_KEY)) return;
+  ui.notice({
+    title: "🔞 이용 전 확인해주세요",
+    okText: "확인했습니다",
+    html: `
+      <p class="rank-sub"><b>청소년 이용불가 (만 19세 이상)</b> — 술자리 소재를 다루는 게임입니다.</p>
+      <ul class="notice-list">
+        <li>이 게임은 <b>실제 음주를 권하거나 미화하지 않습니다.</b> 화면 속 캐릭터의 연출일 뿐입니다.</li>
+        <li>실제 술자리에서의 과음은 건강을 해칩니다. 무리한 음주는 삼가주세요.</li>
+        <li>수집 정보: <b>닉네임, 기기 식별자, 게임 점수</b> (랭킹 등록·중복 집계 방지 용도).
+            개인을 알아볼 수 있는 정보는 수집하지 않으며, 앱 데이터를 지우면 함께 삭제됩니다.</li>
+        ${GAME_RATING ? `<li>게임물 등급분류번호: <b>${GAME_RATING}</b></li>` : ""}
+      </ul>`,
+    onOk: () => localStorage.setItem(NOTICE_KEY, "1"),
+  });
+}
+showEntryNotice();
+
 // ═══════════════ 로비 ═══════════════
 function renderCharGrid() {
   const grid = $("char-grid");
@@ -78,13 +121,10 @@ const segVal = id => $(id).querySelector("button.on").dataset.v;
 const myName = () => $("inp-name").value.trim() || "나";
 
 // ── 솔로 시작 ──
-$("btn-solo").onclick = () => {
-  ensureAudio();
-  goLandscape();
+function startSolo(botCount, difficulty) {
   engine.role = "solo";
   engine.myPid = "me";
-  engine.difficulty = segVal("seg-diff");
-  const botCount = parseInt(segVal("seg-bots"));
+  engine.difficulty = difficulty;
   const list = [engine.makePlayer({ pid: "me", name: myName(), charId: selectedChar })];
   const names = [...BOT_NAMES].sort(() => Math.random() - 0.5);
   const chars = [...CHARACTERS.map(c => c.id)].sort(() => Math.random() - 0.5);
@@ -96,7 +136,42 @@ $("btn-solo").onclick = () => {
   }
   engine.setPlayers(list);
   enterGame();
+}
+
+$("btn-solo").onclick = async () => {
+  ensureAudio();
+  goLandscape();
+  await startSession("free", "solo");
+  startSolo(parseInt(segVal("seg-bots")), segVal("seg-diff"));
 };
+
+// ── 오늘의 술자리: 서버가 KST 날짜로 뽑은 조건(AI 수·난이도)으로 모두가 같이 겨룬다 ──
+$("btn-daily").onclick = async () => {
+  ensureAudio();
+  goLandscape();
+  const s = await startSession("daily", "solo");
+  if (!s.daily) { $("lobby-err").textContent = "서버 연결 실패 — 잠시 후 다시 시도해주세요."; return; }
+  startSolo(s.daily.bots, s.daily.difficulty);
+  ui.toast(`🌙 오늘의 술자리 — ${s.daily.label}`);
+};
+
+// 로비에 오늘 조건을 미리 보여준다 (실패해도 버튼은 그대로 동작)
+fetch("/api/daily", { cache: "no-store" }).then(r => r.json())
+  .then(d => $("daily-label").textContent = d.label)
+  .catch(() => {});
+
+// 이 기기의 지난 기록 — 껐다 켜도 이어진다
+function showMyRecord() {
+  fetch(`/api/me?cid=${encodeURIComponent(clientId())}`, { cache: "no-store" })
+    .then(r => r.json())
+    .then(m => {
+      if (!m.plays) return;
+      $("my-record").textContent =
+        `🍻 ${m.name} — 최고 ${m.best}점${m.rank ? ` (${m.rank}위)` : ""} · ${m.plays}판째`;
+    })
+    .catch(() => {});
+}
+showMyRecord();
 
 // ── 멀티: 방 만들기 (비밀번호 입력 시 비밀방) ──
 $("btn-create").onclick = async () => {
@@ -183,9 +258,10 @@ $("btn-bot-minus").onclick = () => {
   if (extraBots > 0) { extraBots--; refreshBotRow(); }
 };
 
-$("btn-start").onclick = () => {
+$("btn-start").onclick = async () => {
   if (!net) return;
   goLandscape();
+  await startSession("free", "host");   // 멀티는 랭킹 미기록이지만 지표에는 잡는다
   net.started();   // 서버에 시작 통보 → 방 목록에서 제외 + 난입 차단
   engine.role = "host";
   engine.net = net;
@@ -211,6 +287,7 @@ function wireNetClient() {
     engine.role = "client";
     engine.net = net;
     engine.myPid = net.pid;
+    startSession("free", "client");   // 지표용 (게스트는 점수 등록 안 함)
     $("room-code").textContent = msg.code;
     renderRoomRoster(msg.roster);
     $("btn-start").style.display = "none";
@@ -234,31 +311,75 @@ function wireNetClient() {
 
 $("btn-leave").onclick = () => location.reload();
 
-// ═══════════════ 리더보드 ═══════════════
-async function submitScore(me) {
-  await fetch("/api/leaderboard", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: me.name, score: me.score || 0, char: me.charId }),
-    keepalive: true,
-  });
-}
-async function fetchRank() {
+// ═══════════════ 세션 · 리더보드 ═══════════════
+$("inp-name").value = localStorage.getItem(NICK_KEY) || "";
+
+// 술자리 시작을 서버에 알리고 세션 토큰을 받는다 (점수 등록 시 필요 + 지표 기록)
+let sessionId = null;
+async function startSession(mode, role) {
+  sessionId = null;
   try {
-    const r = await fetch("/api/leaderboard", { cache: "no-store" });
-    return (await r.json()).top || [];
-  } catch { return []; }
+    const r = await fetch("/api/session", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, role, cid: clientId() }),
+    });
+    const j = await r.json();
+    sessionId = j.sid;
+    return j;
+  } catch { return {}; }
 }
-$("btn-rank").onclick = async () => ui.rank(await fetchRank());
+
+async function submitScore(nick, me) {
+  try {
+    const r = await fetch("/api/leaderboard", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sid: sessionId, name: nick,
+                             score: me ? me.score || 0 : 0, char: me ? me.charId : 0 }),
+      keepalive: true,
+    });
+    const res = await r.json();
+    if (res.ok) localStorage.setItem(NICK_KEY, nick);
+    return res;
+  } catch { return { ok: false, msg: "서버에 연결하지 못했다" }; }
+}
+
+// 랭킹 모달: 전체/오늘/이번 주/오늘의 술자리 탭을 서버에서 받아 그린다
+async function openRank(board = "all", subtitle = "") {
+  let j = { top: [], boards: [], board };
+  try {
+    j = await (await fetch(`/api/leaderboard?board=${board}`, { cache: "no-store" })).json();
+  } catch { /* 오프라인이면 빈 랭킹 */ }
+  ui.rank(j.top || [], subtitle, localStorage.getItem(NICK_KEY) || "",
+    { board: j.board, boards: j.boards || [], onTab: b => openRank(b) });
+}
+$("btn-rank").onclick = () => openRank();
 $("btn-rules").onclick = () => ui.rulesAll(GAMES);
 
-// 나갈 때 점수를 랭킹에 기록하고 나간다 (솔로만 — 멀티는 랭킹 미기록)
+// 랭킹 등록 모달 — 닉네임을 받아 서버에 올리고 순위와 함께 랭킹을 보여준다.
+// 멀티는 호스트 권위라 점수 신뢰가 안 되므로 솔로만 등록한다.
+function askRankSubmit(me, { then }) {
+  if (engine.role !== "solo") return then(false);
+  ui.rankForm({
+    score: me ? me.score || 0 : 0,
+    name: localStorage.getItem(NICK_KEY) || (me ? me.name : ""),
+    cancel: () => then(false),
+    submit: async nick => {
+      const res = await submitScore(nick, me);
+      if (res.ok) {
+        await openRank(res.board,
+          `${nick} — ${res.best}점 · ${res.total}명 중 ${res.rank}위 🎉`);
+        then(true);
+      }
+      return res;
+    },
+  });
+}
+
+// 나갈 때: 랭킹 등록 모달 → 등록하든 취소하든 로비로
 $("btn-exit").onclick = () => {
-  const soloRank = engine.role === "solo";
-  if (!confirm(soloRank ? "술자리를 나갈까? (내 점수는 랭킹에 기록된다)" : "술자리를 나갈까?")) return;
+  if (!confirm("술자리를 나갈까?")) return;
   const me = players.find(p => p.pid === engine.myPid);
-  const done = () => location.reload();
-  if (soloRank && me) submitScore(me).then(done, done);
-  else done();
+  askRankSubmit(me, { then: ok => (ok ? ui.onClose(() => location.reload()) : location.reload()) });
 };
 
 bus.on("session_over", async ({ players: ps }) => {
@@ -266,12 +387,9 @@ bus.on("session_over", async ({ players: ps }) => {
   ui.hidePanel(); ui.timerStop(); ui.hideGameSelect(); ui.showBeats(false);
   standbyPrompt = null;
   const me = ps.find(p => p.pid === engine.myPid);
-  const soloRank = engine.role === "solo";
-  try { if (soloRank && me) await submitScore(me); } catch { /* 기록 실패해도 진행 */ }
   setTimeout(async () => {
-    ui.rank(await fetchRank(),
-      `이번 술자리 내 점수: ${me ? me.score : 0}점` +
-      (soloRank ? "" : " (멀티는 랭킹 미기록)") + " — 나가려면 🚪");
+    if (engine.role === "solo") { askRankSubmit(me, { then: () => {} }); return; }
+    openRank("all", `이번 술자리 내 점수: ${me ? me.score : 0}점 (멀티는 랭킹 미기록) — 나가려면 🚪`);
   }, 1800);
 });
 

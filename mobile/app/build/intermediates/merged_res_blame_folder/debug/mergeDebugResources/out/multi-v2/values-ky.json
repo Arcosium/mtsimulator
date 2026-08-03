@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "uk.aive.mtsim.app-mergeDebugResources-35:/values-ky/values-ky.xml",
+            "outputFile": "uk.aive.mtsim.app-mergeDebugResources-34:/values-ky/values-ky.xml",
             "map": [
                 {
                     "source": "/home/arcosium/.gradle/caches/8.10.2/transforms/4b96c737150a37efc548ae7209bbd50e/transformed/material-1.12.0/res/values-ky/values-ky.xml",
