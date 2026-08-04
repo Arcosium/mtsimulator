@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#333; font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif; }
+  .asset { position:relative; overflow:hidden; margin:24px; }
+
+  /* ── 로고 600x600 ───────────────────────────────── */
+  .logo { width:600px; height:600px; display:grid; place-items:center; }
+  .logo.dark  { background:radial-gradient(120% 120% at 30% 12%, #3a2160 0%, #241536 45%, #0e0918 100%); }
+  .logo.light { background:radial-gradient(120% 120% at 30% 12%, #fff8ec 0%, #ffe6c4 55%, #ffcf9b 100%); }
+
+  /* ── 썸네일 1932x828 ────────────────────────────── */
+  .thumb {
+    width:1932px; height:828px; display:flex; align-items:center;
+    background:
+      radial-gradient(70% 130% at 78% 50%, rgba(255,179,71,.20) 0%, rgba(255,179,71,0) 60%),
+      radial-gradient(60% 120% at 12% 20%, rgba(255,71,126,.22) 0%, rgba(255,71,126,0) 62%),
+      linear-gradient(115deg, #1a0f2e 0%, #241536 40%, #0e0918 100%);
+    color:#fff;
+  }
+  .thumb .copy { width:880px; padding:0 0 0 96px; flex:none; }
+  .thumb .brand { display:flex; align-items:center; gap:28px; }
+  .thumb .brand svg { width:170px; height:170px; flex:none; }
+  .thumb h1 { font-size:94px; font-weight:900; letter-spacing:-3px; line-height:1.05; }
+  .thumb h1 em { font-style:normal; color:#ffb347; }
+  .thumb .tag { margin-top:26px; font-size:38px; font-weight:700; color:#d9cdee; line-height:1.4; }
+  .chips { display:flex; gap:14px; margin-top:44px; flex-wrap:wrap; }
+  .chip {
+    font-size:27px; font-weight:800; padding:14px 26px; border-radius:999px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); color:#f4eefc;
+  }
+  .chip.a { color:#ffd08a; border-color:#ffb34766; background:#ffb34718; }
+  .chip.p { color:#ffb9c0; border-color:#ff477e55; background:#ff477e18; }
+  .chip.t { color:#c8ffef; border-color:#3ee6c855; background:#3ee6c818; }
+  .thumb .stage { position:relative; flex:1; height:100%; }
+  .thumb .stage img { position:absolute; border-radius:22px; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 90px rgba(0,0,0,.6); }
+  .thumb .stage .back  { width:760px; top:66px;  left:60px;  transform:rotate(-6deg); opacity:.62; }
+  .thumb .stage .front { width:880px; top:236px; left:150px; transform:rotate(3deg); }
+
+  /* 썸네일 1024x578 (같은 디자인, 비율이 달라 재조판) */
+  .thumb.sm { width:1024px; height:578px; }
+  .thumb.sm .copy { width:472px; padding-left:52px; }
+  .thumb.sm .brand { gap:15px; }
+  .thumb.sm .brand svg { width:92px; height:92px; }
+  .thumb.sm h1 { font-size:52px; letter-spacing:-1.6px; }
+  .thumb.sm .tag { margin-top:15px; font-size:21px; }
+  .thumb.sm .chips { gap:8px; margin-top:24px; }
+  .thumb.sm .chip { font-size:15px; padding:8px 15px; }
+  .thumb.sm .stage img { border-radius:12px; box-shadow:0 22px 50px rgba(0,0,0,.6); }
+  .thumb.sm .stage .back  { width:410px; top:140px; left:20px; }
+  .thumb.sm .stage .front { width:475px; top:255px; left:70px; }
+
+  /* ── 세로 스크린샷 636x1048 ─────────────────────── */
+  .port {
+    width:636px; height:1048px; padding:54px 0 40px; color:#fff;
+    display:flex; flex-direction:column;
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(255,179,71,.18) 0%, rgba(255,179,71,0) 55%),
+      radial-gradient(90% 60% at 20% 100%, rgba(255,71,126,.20) 0%, rgba(255,71,126,0) 55%),
+      linear-gradient(160deg, #241536 0%, #150c26 55%, #0e0918 100%);
+  }
+  .port > *:not(.shots) { padding:0 40px; }
+  .port .kicker { font-size:22px; font-weight:800; letter-spacing:2px; color:#ffb347; opacity:.95; }
+  .port h2 { margin-top:14px; font-size:52px; font-weight:900; line-height:1.22; letter-spacing:-2px; }
+  .port h2 em { font-style:normal; color:#ffb347; }
+  .port h2 u  { text-decoration:none; color:#3ee6c8; }
+  .port h2 s  { text-decoration:none; color:#ff77a1; }
+  .port .sub { margin-top:16px; font-size:26px; font-weight:600; color:#c3b4dd; line-height:1.5; }
+  .port .shots { margin-top:auto; margin-bottom:auto; }
+  .port .shots img {
+    display:block; width:100%;
+    border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14);
+    box-shadow:0 26px 60px rgba(0,0,0,.65);
+  }
+  .port .shots img + img { margin-top:20px; }
+  .port .foot { display:flex; gap:10px; flex-wrap:wrap; }
+  .port .foot span {
+    font-size:21px; font-weight:800; padding:10px 18px; border-radius:999px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:#e6dcf7;
+  }
+</style>
+
+<!-- ══════════ 로고 ══════════ -->
+<div class="asset logo dark" id="logo-dark">
+  <svg width="600" height="600" viewBox="0 0 600 600">
+    <defs>
+      <linearGradient id="liqA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd782"/><stop offset="1" stop-color="#ff8c47"/>
+      </linearGradient>
+      <linearGradient id="liqP" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff8fb4"/><stop offset="1" stop-color="#ff3d72"/>
+      </linearGradient>
+      <linearGradient id="glassD" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".30"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+      </linearGradient>
+      <linearGradient id="glassL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#241536" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#241536" stop-opacity=".05"/>
+      </linearGradient>
+    </defs>
+    <g id="mark" stroke-linejoin="round" stroke-linecap="round"
+       transform="translate(300,300) scale(1.14) translate(-300,-228)">
+      <!-- 왼쪽 잔 -->
+      <g transform="translate(292,214) rotate(22)">
+        <polygon points="-124,0 0,0 -18,180 -106,180" fill="var(--gl)" stroke="var(--ink)" stroke-width="13"/>
+        <polygon points="-116,62 -7,62 -19,174 -105,174" fill="url(#liqA)"/>
+        <line x1="-118" y1="0" x2="-2" y2="0" stroke="var(--ink)" stroke-width="15"/>
+      </g>
+      <!-- 오른쪽 잔 -->
+      <g transform="translate(308,214) scale(-1,1) rotate(22)">
+        <polygon points="-124,0 0,0 -18,180 -106,180" fill="var(--gl)" stroke="var(--ink)" stroke-width="13"/>
+        <polygon points="-116,62 -7,62 -19,174 -105,174" fill="url(#liqP)"/>
+        <line x1="-118" y1="0" x2="-2" y2="0" stroke="var(--ink)" stroke-width="15"/>
+      </g>
+      <!-- 건배 스파크 -->
+      <g stroke="#3ee6c8" stroke-width="14" stroke-linecap="round">
+        <line x1="300" y1="176" x2="300" y2="126"/>
+        <line x1="246" y1="188" x2="212" y2="152"/>
+        <line x1="354" y1="188" x2="388" y2="152"/>
+      </g>
+      <circle cx="196" cy="112" r="13" fill="#ffb347"/>
+      <circle cx="404" cy="112" r="13" fill="#ff5c8a"/>
+      <circle cx="300" cy="86"  r="10" fill="#3ee6c8"/>
+    </g>
+  </svg>
+</div>
+
+<div class="asset logo light" id="logo-light"></div>
+
+<!-- ══════════ 썸네일 ══════════ -->
+<div class="asset thumb" id="thumb">
+  <div class="copy">
+    <div class="brand"><span id="thumb-mark"></span><h1>MT<br><em>시뮬레이터</em></h1></div>
+    <p class="tag">한국 술게임 10종을<br>3D 술자리에서, 술 없이.</p>
+    <div class="chips">
+      <span class="chip a">AI 4명과 솔로 대작</span>
+      <span class="chip p">방 코드로 친구 초대</span>
+      <span class="chip t">오늘의 술자리 · 시즌 랭킹</span>
+    </div>
+  </div>
+  <div class="stage">
+    <img class="back"  src="SHOTS/L_scene_000.png">
+    <img class="front" src="SHOTS/L_play_019.png">
+  </div>
+</div>
+
+<div class="asset thumb sm" id="thumb-sm"></div>
+
+<!-- ══════════ 세로 스크린샷 ══════════ -->
+<div class="asset port" id="port1">
+  <p class="kicker">술 없이 즐기는 술자리</p>
+  <h2>술게임 <em>10종</em>,<br>3D 원탁에 그대로</h2>
+  <p class="sub">딸기 · 눈치 · 369 · 바니바니 · 지하철<br>아파트 · 두부 · 훈민정음 · 데스 · 베라21</p>
+  <div class="shots"><img src="SHOTS/L_scene_000.png"><img src="SHOTS/L_play_031.png"></div>
+  <div class="foot"><span>🎲 매 판 랜덤</span><span>⏱ 15초 선택</span><span>🍶 걸리면 원샷</span></div>
+</div>
+
+<div class="asset port" id="port2">
+  <p class="kicker">혼자여도 술자리는 열린다</p>
+  <h2>AI 4명이<br><u>진짜처럼</u> 눈치 본다</h2>
+  <p class="sub">캐릭터 6종 · 난이도 맥주/소주/양주<br>봇도 실수하고, 봇도 매점에서 아이템을 산다</p>
+  <div class="shots"><img src="SHOTS/L_lobby.png"><img src="SHOTS/L_scene_005.png"></div>
+  <div class="foot"><span>🤖 솔로 AI 모드</span><span>🎉 방 코드 멀티</span></div>
+</div>
+
+<div class="asset port" id="port3">
+  <p class="kicker">박자 · 눈치 · 수싸움</p>
+  <h2>전부 <s>버튼 하나</s>로<br>끝나는 손맛</h2>
+  <p class="sub">주관식 없음. 모든 게임이 객관식 버튼이라<br>한 손 가로 화면으로 바로 붙는다</p>
+  <div class="shots"><img src="SHOTS/L_play_019.png"><img src="SHOTS/L_play_016.png"></div>
+  <div class="foot"><span>👆 원터치 입력</span><span>📱 가로 전용</span><span>🔊 사운드 On/Off</span></div>
+</div>
+
+<div class="asset port" id="port4">
+  <p class="kicker">걸리면 원샷</p>
+  <h2>취기 오르면<br><s>화면이 흔들린다</s></h2>
+  <p class="sub">벌칙은 취기 + 체력. 취하면 화면이 흐려지고<br>버튼까지 흔들린다 — 매점에서 숙취해소제를 사라</p>
+  <div class="shots"><img src="SHOTS/L_scene_010.png"><img src="SHOTS/L_play_025.png"></div>
+  <div class="foot"><span>🏆 시즌 랭킹</span><span>🌙 데일리 챌린지</span></div>
+</div>
+
+<script>
+  // 로고: 다크/라이트 = 같은 마크, 잉크색만 스왑
+  const svg = document.querySelector('#logo-dark svg');
+  svg.style.setProperty('--ink', '#ffffff');
+  svg.style.setProperty('--gl', 'url(#glassD)');
+  const l = svg.cloneNode(true);
+  l.style.setProperty('--ink', '#241536');
+  l.style.setProperty('--gl', 'url(#glassL)');
+  document.getElementById('logo-light').appendChild(l);
+  const m = svg.cloneNode(true);            // 썸네일용 = 배경 없는 마크
+  m.style.setProperty('--ink', '#ffffff');
+  document.getElementById('thumb-mark').appendChild(m);
+  // 작은 썸네일 = 같은 마크업, 조판만 .sm 이 덮어쓴다
+  document.getElementById('thumb-sm').innerHTML = document.getElementById('thumb').innerHTML;
+  // 스크린샷 경로 치환 (렌더 스크립트가 SHOTS_DIR 주입)
+  for (const img of document.images) img.src = img.getAttribute('src').replace('SHOTS', window.SHOTS_DIR || 'shots');
+</script>

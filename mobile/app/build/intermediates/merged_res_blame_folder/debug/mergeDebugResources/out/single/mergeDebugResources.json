@@ -1,26 +1,30 @@
 [
     {
-        "merged": "uk.aive.mtsim.app-debug-36:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "uk.aive.mtsim.app-main-38:/drawable/ic_launcher_foreground.xml"
+        "merged": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-debug-36:/drawable_progress_bar.xml.flat",
+        "source": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-main-38:/drawable/progress_bar.xml"
     },
     {
-        "merged": "uk.aive.mtsim.app-debug-36:/drawable_progress_bar.xml.flat",
-        "source": "uk.aive.mtsim.app-main-38:/drawable/progress_bar.xml"
+        "merged": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-debug-36:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-main-38:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "uk.aive.mtsim.app-debug-36:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "uk.aive.mtsim.app-main-38:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-debug-36:/drawable_ic_offline.xml.flat",
+        "source": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-main-38:/drawable/ic_offline.xml"
     },
     {
-        "merged": "uk.aive.mtsim.app-debug-36:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "uk.aive.mtsim.app-main-38:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-debug-36:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-main-38:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "uk.aive.mtsim.app-debug-36:/drawable_ic_offline.xml.flat",
-        "source": "uk.aive.mtsim.app-main-38:/drawable/ic_offline.xml"
+        "merged": "uk.aive.mtsim.app-debug-36:/drawable-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "uk.aive.mtsim.app-main-38:/drawable-xxxhdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "uk.aive.mtsim.app-debug-36:/layout_activity_main.xml.flat",
-        "source": "uk.aive.mtsim.app-main-38:/layout/activity_main.xml"
+        "merged": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-debug-36:/layout_activity_main.xml.flat",
+        "source": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-debug-36:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/home/arcosium/.gradle/daemon/8.10.2/uk.aive.mtsim.app-main-38:/mipmap-anydpi-v26/ic_launcher_round.xml"
     }
 ]

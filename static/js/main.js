@@ -2,7 +2,7 @@
 import { bus } from "./bus.js?v=15";
 import { Engine } from "./engine.js?v=15";
 import { Scene3D } from "./scene3d.js?v=15";
-import { ui } from "./ui.js?v=19";
+import { ui } from "./ui.js?v=20";
 import { Net } from "./net.js?v=15";
 import { CHARACTERS, charOf, BOT_NAMES } from "./characters.js?v=15";
 import { ITEMS } from "./items.js?v=15";
@@ -68,22 +68,22 @@ SOUND_BTNS.forEach(id => $(id).onclick = () => {
 });
 paintSound();
 
-// ── 첫 진입 고지 (19세 이용가 · 실제 음주 조장 아님 · 수집 정보) ──
-const NOTICE_KEY = "mtsim.notice.v1";
-const GAME_RATING = "";     // 게임물관리위원회 등급분류번호 — 발급되면 여기에 넣으면 표시된다
+// ── 첫 진입 고지 (15세 이용가 · 실제 음주 조장 아님 · 수집 정보) ──
+const NOTICE_KEY = "mtsim.notice.v2";   // 등급이 19세→15세로 바뀌어 고지를 다시 띄운다
+const GAME_RATING = "IARC 15세 이용가";  // 등급 표기 — 바뀌면 여기만 고치면 된다
 function showEntryNotice(force = false) {
   if (!force && localStorage.getItem(NOTICE_KEY)) return;
   ui.notice({
-    title: "🔞 이용 전 확인해주세요",
+    title: "⚠️ 이용 전 확인해주세요",
     okText: "확인했습니다",
     html: `
-      <p class="rank-sub"><b>청소년 이용불가 (만 19세 이상)</b> — 술자리 소재를 다루는 게임입니다.</p>
+      <p class="rank-sub"><b>15세 이용가</b> — 술자리 소재를 다루는 게임입니다.</p>
       <ul class="notice-list">
         <li>이 게임은 <b>실제 음주를 권하거나 미화하지 않습니다.</b> 화면 속 캐릭터의 연출일 뿐입니다.</li>
         <li>실제 술자리에서의 과음은 건강을 해칩니다. 무리한 음주는 삼가주세요.</li>
         <li>수집 정보: <b>닉네임, 기기 식별자, 게임 점수</b> (랭킹 등록·중복 집계 방지 용도).
             개인을 알아볼 수 있는 정보는 수집하지 않으며, 앱 데이터를 지우면 함께 삭제됩니다.</li>
-        ${GAME_RATING ? `<li>게임물 등급분류번호: <b>${GAME_RATING}</b></li>` : ""}
+        ${GAME_RATING ? `<li>등급분류: <b>${GAME_RATING}</b></li>` : ""}
       </ul>`,
     onOk: () => localStorage.setItem(NOTICE_KEY, "1"),
   });

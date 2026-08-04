@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:transparent; font-family:"Noto Sans CJK KR",sans-serif; }  /* 투명 PNG 뽑으려면 필수 */
+  .asset { margin:20px; overflow:hidden; }
+  /* 대표 아이콘: 512 풀블리드 */
+  #icon512 { width:512px; height:512px;
+    background:radial-gradient(120% 120% at 30% 10%, #3a2160 0%, #241536 45%, #0e0918 100%); }
+  /* 런처 어댑티브 포그라운드: 432 투명 캔버스, 안전영역(가운데 66%) 안에 마크 */
+  #iconfg { width:432px; height:432px; background:transparent; }
+</style>
+
+<div class="asset" id="icon512"></div>
+<div class="asset" id="iconfg"></div>
+
+<script>
+// 원탁 탑다운 + 둘러앉은 캐릭터 5명 + 중앙 MT — 술 요소 없음
+const HEADS = ["#ffb347", "#ff5c8a", "#3ee6c8", "#a78bfa", "#7ed957"];
+function mark(size, pad) {
+  const c = size / 2, s = (size * (1 - pad)) / 512;   // 512 기준 좌표를 스케일
+  const R = 168 * s, tr = 140 * s, hr = 34 * s;   // 머리가 상판에 살짝 걸치게 = 둘러앉은 느낌
+  const heads = HEADS.map((col, i) => {
+    const a = (-90 + i * 72) * Math.PI / 180;
+    return `<circle cx="${c + R * Math.cos(a)}" cy="${c + R * Math.sin(a)}" r="${hr}"
+             fill="${col}" stroke="#0e0918" stroke-width="${5 * s}"/>`;
+  }).join("");
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <defs>
+      <radialGradient id="wood${size}" cx=".38" cy=".3" r=".85">
+        <stop offset="0" stop-color="#d08c4a"/><stop offset=".6" stop-color="#a9622c"/>
+        <stop offset="1" stop-color="#6d3a17"/>
+      </radialGradient>
+      <linearGradient id="mt${size}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#ffb347"/>
+      </linearGradient>
+    </defs>
+    ${heads}
+    <circle cx="${c}" cy="${c}" r="${tr}" fill="url(#wood${size})"/>
+    <circle cx="${c}" cy="${c}" r="${tr}" fill="none" stroke="#ffb347" stroke-width="${7 * s}" opacity=".55"/>
+    <text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central"
+          font-family="Noto Sans CJK KR, sans-serif" font-weight="900"
+          font-size="${118 * s}" letter-spacing="${-4 * s}" fill="url(#mt${size})">MT</text>
+  </svg>`;
+}
+document.getElementById("icon512").innerHTML = mark(512, 0.12);   // 풀블리드: 여백 12%
+document.getElementById("iconfg").innerHTML = mark(432, 0.34);    // 어댑티브: 안전영역 66%
+</script>

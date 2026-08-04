@@ -307,8 +307,8 @@ export const ui = {
   rulesAll(registry) {
     $("help-title").textContent = "📖 게임 규칙 (10종)";
     const body = $("help-body");
-    // 언제든 다시 볼 수 있게 고지를 규칙 맨 위에 고정한다 (만 19세 이용가 · 음주 조장 아님)
-    body.innerHTML = `<p class="rank-sub">🔞 만 19세 이상 이용가 — 이 게임은 실제 음주를 권하거나
+    // 언제든 다시 볼 수 있게 고지를 규칙 맨 위에 고정한다 (15세 이용가 · 음주 조장 아님)
+    body.innerHTML = `<p class="rank-sub">⚠️ 15세 이용가 — 이 게임은 실제 음주를 권하거나
       미화하지 않습니다. 무리한 음주는 건강을 해칩니다.</p>`;
     for (const g of Object.values(registry)) {
       const h = document.createElement("h4");
