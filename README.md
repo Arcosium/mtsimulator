@@ -1,8 +1,11 @@
 # MT 시뮬레이터 — 술게임의 밤 🍻
 
+> **서비스 종료 (2026-12-20)**: 이 저장소의 공개 서비스(`mtsimulator.ai-ve.uk`)와 기존 모바일 앱 접속은 종료했다.
+> 새로 만든 「술게임의 밤」은 **https://sulgame.ai-ve.uk** 에서 할 수 있다.
+
 3D 술자리에서 한국 술게임 8종을 즐기는 웹 게임. 솔로(AI 대작) / 멀티(방 코드) 지원.
 
-- **공개 주소**: https://mtsimulator.ai-ve.uk (메인 cloudflared 터널 ingress → localhost:8640)
+- **공개 주소**: 없음. 2026-12-20 주소를 회수했다. 코드는 아래 방법으로 로컬에서 실행할 수 있다.
 - **모바일 앱**: WebView 셸 APK (`mobile/build_apk.sh`) — 웹을 고치면 앱 재빌드 불필요
 - **서비스**: systemd user unit `mtsimulator.service` (`deploy/mtsimulator.service`)
 
